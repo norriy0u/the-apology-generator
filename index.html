@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE APOLOGY GENERATOR 🪶</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Noto+Nastaliq+Urdu:wght@400..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="watercolor-blob blob-1"></div>
+    <div class="watercolor-blob blob-2"></div>
+
+    <header>
+        <div id="quill-container">
+            <svg id="quill-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <path d="M80,20 C70,10 40,20 30,50 C25,65 20,80 20,85 L25,85 C30,80 45,75 60,70 C90,60 90,30 80,20 Z" fill="#9d174d" />
+                <path d="M20,85 L35,70" stroke="#fdf8f0" stroke-width="2" />
+                <path d="M30,50 C40,40 60,35 75,35" fill="none" stroke="#fdf8f0" stroke-width="1" opacity="0.3" />
+            </svg>
+        </div>
+        <h1>THE APOLOGY GENERATOR 🪶</h1>
+        <p class="subtitle">Saying sorry has never been so poetic.</p>
+        <div class="counter">Apologies composed: <span id="apology-count">0</span></div>
+        <button id="mute-btn" title="Toggle Music">🪶</button>
+    </header>
+
+    <main>
+        <section id="step-1" class="step">
+            <h2>STEP 1 — WHAT DID YOU DO? 😬</h2>
+            <div class="mistake-grid">
+                <div class="card mistake-card" data-mistake="Said something thoughtless">
+                    <span class="icon">💬</span> Said something thoughtless.
+                </div>
+                <div class="card mistake-card" data-mistake="Forgot an important date">
+                    <span class="icon">⏰</span> Forgot an important date.
+                </div>
+                <div class="card mistake-card" data-mistake="Told a white lie">
+                    <span class="icon">🤥</span> Told a white lie.
+                </div>
+                <div class="card mistake-card" data-mistake="Ignored someone">
+                    <span class="icon">🙈</span> Ignored someone.
+                </div>
+                <div class="card mistake-card" data-mistake="Cancelled last minute">
+                    <span class="icon">📱</span> Cancelled last minute.
+                </div>
+                <div class="card mistake-card" data-mistake="Borrowed and forgot">
+                    <span class="icon">💸</span> Borrowed and forgot.
+                </div>
+                <div class="card mistake-card" data-mistake="Lost my temper">
+                    <span class="icon">😤</span> Lost my temper.
+                </div>
+                <div class="card mistake-card custom-card">
+                    <span class="icon">✍️</span>
+                    <input type="text" id="custom-mistake" placeholder="Custom mistake...">
+                </div>
+            </div>
+        </section>
+
+        <section id="step-2" class="step">
+            <h2>STEP 2 — WHO IS IT FOR?</h2>
+            <div class="selection-row">
+                <div class="input-group">
+                    <label>Recipient Type:</label>
+                    <div class="pills" id="recipient-pills">
+                        <button class="pill" data-value="Partner">💕 Partner</button>
+                        <button class="pill" data-value="Family">👨‍👩‍👧 Family</button>
+                        <button class="pill" data-value="Friend">👫 Friend</button>
+                        <button class="pill" data-value="Colleague">👔 Colleague</button>
+                        <button class="pill" data-value="Pet">🐕 Pet</button>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Tone:</label>
+                    <div class="pills" id="tone-pills">
+                        <button class="pill" data-value="Sincere">Sincere</button>
+                        <button class="pill" data-value="Humorous">Humorous</button>
+                        <button class="pill" data-value="Over-dramatic">Over-dramatic</button>
+                        <button class="pill" data-value="Poetic-Maximum">Poetic-Maximum</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="step-3" class="step">
+            <h2>STEP 3 — CHOOSE YOUR POET SPIRIT</h2>
+            <div class="poet-grid">
+                <div class="card poet-card" data-poet="Ghalib">
+                    <div class="poet-name">Mirza Ghalib</div>
+                    <p class="poet-desc">📜 Urdu ghazal. Profound and metaphorical.</p>
+                </div>
+                <div class="card poet-card" data-poet="Rupi Kaur">
+                    <div class="poet-name">Rupi Kaur</div>
+                    <p class="poet-desc">🌸 Modern minimalist. Short lines, big impact.</p>
+                </div>
+                <div class="card poet-card" data-poet="Pablo Neruda">
+                    <div class="poet-name">Pablo Neruda</div>
+                    <p class="poet-desc">🌊 Romantic. Ocean metaphors. Passionate.</p>
+                </div>
+                <div class="card poet-card" data-poet="Rumi">
+                    <div class="poet-name">Rumi</div>
+                    <p class="poet-desc">⚡ Sufi mysticism. Spiritual and transcendent.</p>
+                </div>
+                <div class="card poet-card" data-poet="Shakespeare">
+                    <div class="poet-name">Shakespeare</div>
+                    <p class="poet-desc">🎭 Elizabethan. Thee and thou. Grandiose.</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="action-container">
+            <button id="generate-btn" disabled>WRITE THE APOLOGY 🪶</button>
+        </div>
+
+        <section id="writing-area" class="hidden">
+            <div class="writing-animation">
+                <div class="animated-quill">🪶</div>
+                <p id="writing-status">Composing your apology...</p>
+            </div>
+        </section>
+
+        <section id="result-area" class="hidden">
+            <div class="parchment-scroll">
+                <div class="letter-content" id="apology-text" contenteditable="false">
+                    <!-- Poem goes here -->
+                </div>
+                <div class="wax-seal">
+                    <div class="seal-inner">Sealed with Regret 💌</div>
+                </div>
+            </div>
+            <div class="apology-power">
+                Apology Power: <span id="power-score">0</span>/10
+            </div>
+            <div class="result-actions">
+                <button id="edit-btn">✏️ Edit Letter</button>
+                <button id="copy-btn">📋 Copy Letter</button>
+                <button id="share-btn">💌 Share</button>
+            </div>
+        </section>
+
+        <section id="history-container">
+            <button id="toggle-history">Your Last 5 Apologies ▾</button>
+            <div id="history-list" class="hidden">
+                <!-- History items go here -->
+            </div>
+        </section>
+    </main>
+
+    <div id="api-modal" class="modal hidden">
+        <div class="modal-content">
+            <h3>Enter Hugging Face Token</h3>
+            <p>To use this generator for free, please provide your Hugging Face Access Token. It's stored locally in your browser.</p>
+            <input type="password" id="api-key-input" placeholder="hf_...">
+            <div class="modal-btns">
+                <button id="save-key-btn">Save & Continue</button>
+                <button id="close-modal-btn">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <canvas id="share-canvas" style="display:none;"></canvas>
+
+    <script src="script.js"></script>
+</body>
+</html>
